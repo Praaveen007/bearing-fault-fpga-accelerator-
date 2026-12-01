@@ -1,0 +1,39 @@
+feature         max rel diff
+RMS                 3.58e-06
+std                 5.28e-06
+kurtosis            1.22e-01
+skewness            2.48e-02
+peak-to-peak        1.24e-06
+crest               4.86e-06
+shape               6.74e-06
+impulse             7.25e-07
+E(BPFO)             1.15e-04
+E(BPFI)             5.31e-04
+E(f_B)              2.69e-04
+E(2BPFO)            2.52e-04
+E(2BPFI)            1.36e-04
+E(2f_B)             2.65e-04
+centroid            1.62e-05
+energy              2.88e-05
+
+hardware vs notebook standardized features, largest difference in Q8.8 steps
+RMS                9   <-- definitions differ?
+std               10   <-- definitions differ?
+kurtosis           1
+skewness          22   <-- definitions differ?
+peak-to-peak       1
+crest             22   <-- definitions differ?
+shape             86   <-- definitions differ?
+impulse           16   <-- definitions differ?
+E(BPFO)            0
+E(BPFI)            1
+E(f_B)             0
+E(2BPFO)           1
+E(2BPFI)           1
+E(2f_B)            1
+centroid          10   <-- definitions differ?
+energy             0
+
+labels                     [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]
+classes from reference     [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]
+classes from csim features [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]

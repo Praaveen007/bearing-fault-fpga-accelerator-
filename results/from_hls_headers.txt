@@ -1,0 +1,4 @@
+windows: 10   labels [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]
+QAT predictions in header:      [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]
+reference pipeline (Q8.8 emu):  [0, 0, 0, 1, 1, 1, 2, 2, 2, 3]   agrees on 10 of 10
+wrote board_data.npz
