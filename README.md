@@ -45,7 +45,10 @@ pc/deployed_model/   weights (Q8.8), feature normalisation, test vectors and C-s
 pc/                  reference checks, test-set builder, PTQ evaluation, board-data export
 board/               PYNQ-Z2 scripts: FPGA validation and latency benchmark, ARM software
                      baseline (C and Python), reference feature extractor
-hls/                 C-simulation testbench over the test set, precision sweep for Vitis HLS
+hls/classifier_src/  Vitis HLS source of the dense classifier (top: bearing_classify), types,
+                     Q8.8 weights and C testbench
+hls/logs/            Vitis HLS C/RTL co-simulation log and g++ C-simulation logs
+hls/                 C-simulation testbench over the full test set, precision sweep for Vitis HLS
 results/             outputs of the PC-side checks
 docs/EXPERIMENT_KIT.md   step-by-step guide for every measurement
 ```
@@ -55,7 +58,8 @@ Quick check on any PC (`pip install numpy scipy`):
 python3 pc/check_against_csim.py   # reference features vs the hardware's C-simulation features
 python3 pc/from_hls_headers.py     # 10-window smoke test, writes board_data.npz for the board
 ```
-Both currently give 10 / 10 windows classified the same as the hardware.
+Both currently give 10 / 10 windows classified the same as the hardware. The HLS classifier's
+C/RTL co-simulation also passes 10 / 10 (see `hls/classifier_src/README.md`).
 
 ## Team
 

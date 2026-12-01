@@ -1,0 +1,15 @@
+Vector 0 | HLS=normal | truth=normal | QAT model=normal  [MATCH]
+Vector 1 | HLS=normal | truth=normal | QAT model=normal  [MATCH]
+Vector 2 | HLS=normal | truth=normal | QAT model=normal  [MATCH]
+Vector 3 | HLS=inner | truth=inner | QAT model=inner  [MATCH]
+Vector 4 | HLS=inner | truth=inner | QAT model=inner  [MATCH]
+Vector 5 | HLS=inner | truth=inner | QAT model=inner  [MATCH]
+Vector 6 | HLS=outer | truth=outer | QAT model=outer  [MATCH]
+Vector 7 | HLS=outer | truth=outer | QAT model=outer  [MATCH]
+Vector 8 | HLS=outer | truth=outer | QAT model=outer  [MATCH]
+Vector 9 | HLS=ball | truth=ball | QAT model=ball  [MATCH]
+
+Accuracy vs ground truth: 10/10
+Accuracy vs QAT model:    10/10
+
+PASS: HLS output bit-matches the QAT model on all test vectors.
