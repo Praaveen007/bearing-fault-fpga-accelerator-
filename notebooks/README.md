@@ -16,3 +16,19 @@ doesn't, information is leaking between the training and test splits.
 
 The 4-class baseline reached 92.55 % with 55,156 parameters (see the main README), compared with
 95.57 % on the board for the 3,300-parameter dense network.
+
+## 2D CNN on spectrograms
+
+`cnn2d_spectrogram_baseline.ipynb` (with outputs) tries a second baseline: 4,096-sample windows
+turned into STFT spectrograms (129 × 61) and classified by a 2D CNN with 110,788 parameters, using
+the same per-recording split with the 3 hp recordings held out for testing.
+
+| Test set | Accuracy |
+|---|---|
+| Test split, 759 windows | 45.59 % |
+| Four 3 hp test recordings, 3,789 windows | 50.04 % |
+
+Training accuracy reached 100 % while validation stayed between 23 % and 43 %: the model memorised
+the training recordings and did not generalise to the unseen motor load (on the 759-window split it
+labelled no window as normal). This is part of why the final design uses physics-based envelope
+features with a small dense network.

@@ -69,7 +69,7 @@ hls/full_pipeline_src/  Vitis HLS source of the full on-chip pipeline (top:
 hls/classifier_src/  Vitis HLS source of the dense classifier only (top: bearing_classify)
 hls/logs/            Vitis HLS C/RTL co-simulation log and g++ C-simulation logs
 hls/                 C-simulation testbench over the full test set, precision sweep for Vitis HLS
-notebooks/           Colab notebooks of the 1D-CNN baseline (4-class and 10-class)
+notebooks/           Colab notebooks of the CNN baselines (1D CNN 4/10-class, 2D spectrogram CNN)
 results/             outputs of the PC-side checks
 docs/figures/        Vivado and Vitis HLS screenshots
 docs/EXPERIMENT_KIT.md   step-by-step guide for every measurement
