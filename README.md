@@ -37,6 +37,24 @@ The 0.6-point gap between the board and the trained model comes from feature-def
 differences between the training notebook and the hardware, not from fixed-point rounding
 (see `results/check_against_csim.txt`).
 
+## Implementation
+
+![Vivado block design](docs/figures/vivado_block_design.png)
+
+*Vivado block design: the `bearing_fault_classify` HLS IP connected to the Zynq PS through
+AXI4-Lite (control) and an AXI master port to DDR (window).*
+
+| Utilisation | Chart |
+|---|---|
+| ![Utilisation table](docs/figures/vivado_utilization_table.png) | ![Utilisation chart](docs/figures/vivado_utilization_chart.png) |
+
+![HLS latency report](docs/figures/hls_latency_report.png)
+
+*Vitis HLS latency and resources per function: `extract_features` and `dense_network_forward`.*
+
+More Vivado screenshots (timing summary, power estimate, device views, top-level I/O) are in
+[`docs/figures/`](docs/figures).
+
 ## This repository
 
 ```
@@ -45,11 +63,15 @@ pc/deployed_model/   weights (Q8.8), feature normalisation, test vectors and C-s
 pc/                  reference checks, test-set builder, PTQ evaluation, board-data export
 board/               PYNQ-Z2 scripts: FPGA validation and latency benchmark, ARM software
                      baseline (C and Python), reference feature extractor
-hls/classifier_src/  Vitis HLS source of the dense classifier (top: bearing_classify), types,
-                     Q8.8 weights and C testbench
+hls/full_pipeline_src/  Vitis HLS source of the full on-chip pipeline (top:
+                     bearing_fault_classify): FFT, envelope spectrum, features, dense network,
+                     types, weights, twiddle ROM and C testbench (July 2026 version)
+hls/classifier_src/  Vitis HLS source of the dense classifier only (top: bearing_classify)
 hls/logs/            Vitis HLS C/RTL co-simulation log and g++ C-simulation logs
 hls/                 C-simulation testbench over the full test set, precision sweep for Vitis HLS
+notebooks/           Colab notebooks of the 1D-CNN baseline (4-class and 10-class)
 results/             outputs of the PC-side checks
+docs/figures/        Vivado and Vitis HLS screenshots
 docs/EXPERIMENT_KIT.md   step-by-step guide for every measurement
 ```
 
@@ -59,7 +81,9 @@ python3 pc/check_against_csim.py   # reference features vs the hardware's C-simu
 python3 pc/from_hls_headers.py     # 10-window smoke test, writes board_data.npz for the board
 ```
 Both currently give 10 / 10 windows classified the same as the hardware. The HLS classifier's
-C/RTL co-simulation also passes 10 / 10 (see `hls/classifier_src/README.md`).
+C/RTL co-simulation also passes 10 / 10 (see `hls/classifier_src/README.md`), and the C
+simulation of the full on-chip pipeline passes 10 / 10 on raw windows (see
+`hls/full_pipeline_src/README.md`).
 
 ## Team
 
